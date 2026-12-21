@@ -19,6 +19,7 @@ html,body{margin:0;height:100%;background:#000;color:#f4f3ff;font:15px/1.4 syste
 <div id="game"></div>
 <div id="err"><div><b id="errT">Game not found</b><p id="errS">Go back to the library and pick it again.</p><a href="./">Back to library</a></div></div>
 <script src="js/shared.js"></script>
+<script src="js/layouts.js"></script>
 <script>
 {
   const fail = (t, s) => { document.getElementById('errT').textContent = t; document.getElementById('errS').textContent = s; document.getElementById('err').style.display = 'grid'; };
@@ -42,6 +43,7 @@ html,body{margin:0;height:100%;background:#000;color:#f4f3ff;font:15px/1.4 syste
     window.EJS_color = '#4b45a8';
     window.EJS_backgroundColor = '#000000';
     window.EJS_fixedSaveInterval = 30000;          // write in-game saves every 30 s
+    if (LAYOUTS[game.system]) window.EJS_VirtualGamepadSettings = LAYOUTS[game.system];
     if (bios) window.EJS_biosUrl = new File([bios.blob], bios.fileName);
     // Keep our place: refresh "last played" for sorting
     try { game.played = Date.now(); await dbPut('games', game); } catch (e) {}

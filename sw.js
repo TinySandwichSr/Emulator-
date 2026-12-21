@@ -1,8 +1,8 @@
 // Offline support: keeps the app files, and caches each emulator core the first
 // time it is downloaded, so systems you've played work without internet.
-const SHELL = 'shelf-v1';
+const SHELL = 'shelf-v2';
 const CORES = 'ejs-cores-v1';
-const FILES = ['./', 'index.html', 'play.html', 'js/shared.js', 'js/library.js', 'js/jszip.min.js',
+const FILES = ['./', 'index.html', 'play.html', 'js/shared.js', 'js/library.js', 'js/layouts.js', 'js/jszip.min.js',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {
