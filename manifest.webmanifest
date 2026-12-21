@@ -2,6 +2,7 @@
   "name": "TinySandwich Arcade",
   "short_name": "TinySandwich",
   "description": "Play your own retro games: Game Boy, GBA, NES, SNES, N64, PlayStation, Sega and more.",
+  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -9,7 +10,7 @@
   "background_color": "#24215a",
   "theme_color": "#4b45a8",
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    { "src": "icons/sandwich-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/sandwich-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
   ]
 }
