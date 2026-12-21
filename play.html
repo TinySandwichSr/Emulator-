@@ -34,6 +34,21 @@ html,body{margin:0;height:100%;background:#000;color:#f4f3ff;font:15px/1.4 syste
     try { bios = await dbGet('bios', game.system); } catch (e) {}
     if (sys && /Required/.test(sys.bios || '') && !bios) return fail(sys.name + ' needs a BIOS file', 'Add it in the library under Settings → BIOS files. ' + sys.bios);
 
+    if (sys && sys.threads) {
+      if (!window.crossOriginIsolated) {
+        if (navigator.serviceWorker && navigator.serviceWorker.controller && !sessionStorage.getItem('coi-reload')) {
+          sessionStorage.setItem('coi-reload', '1'); location.reload(); return;
+        }
+        sessionStorage.removeItem('coi-reload');
+        if (!navigator.serviceWorker || !navigator.serviceWorker.controller) {
+          try { await navigator.serviceWorker.register('sw.js'); await navigator.serviceWorker.ready; } catch (e) {}
+          if (!sessionStorage.getItem('coi-reload2')) { sessionStorage.setItem('coi-reload2', '1'); location.reload(); return; }
+        }
+        return fail('This browser can\'t run ' + sys.name + ' games', 'Use Chrome on Android or a PC. Safari on iPhone/iPad doesn\'t support it yet.');
+      }
+      sessionStorage.removeItem('coi-reload'); sessionStorage.removeItem('coi-reload2');
+      window.EJS_threads = true;
+    }
     window.EJS_player = '#game';
     window.EJS_core = game.system;
     window.EJS_gameUrl = new File([game.blob], game.fileName);

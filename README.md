@@ -15,8 +15,11 @@ Play your own retro games in a web browser, on a phone, tablet or PC. Add game f
 | PlayStation | .cue/.bin, .chd, .pbp, .iso |
 | Sega Genesis / Master System / Game Gear / 32X | .md .gen .sms .gg .32x |
 | Sega CD, Sega Saturn | .cue/.bin, .chd, .iso (BIOS required) |
+| PSP | .cso, .iso, .pbp (Chrome on Android or PC; heavy games may run slow) |
 
 `.zip` files work too. For disc games with several files (.cue plus .bin), zip them together and add the zip. If the app can't tell which console a file is for, it asks.
+
+PSP games need Chrome; Safari on iPhone/iPad can't run them yet. Large 3D PSP games can run slowly in a browser, and a native app like PPSSPP will run them better.
 
 PlayStation 2 and Dreamcast aren't supported: no emulator runs them well in a browser.
 

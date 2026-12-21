@@ -15,6 +15,20 @@ const SPEED = [
 ];
 
 const LAYOUTS = {
+  // PSP: shape buttons, L/R, D-pad (top) and analog nub (bottom) on the left
+  psp: [
+    { type: 'button', text: '△', id: 'tri', location: 'right', left: 40, bold: true, input_value: 9 },
+    { type: 'button', text: '□', id: 'sq', location: 'right', top: 40, bold: true, input_value: 1 },
+    { type: 'button', text: '○', id: 'ci', location: 'right', left: 81, top: 40, bold: true, input_value: 8 },
+    { type: 'button', text: '✕', id: 'cr', location: 'right', left: 40, top: 80, bold: true, input_value: 0 },
+    { type: 'zone', id: 'dpad', location: 'left', left: '50%', top: '0%', joystickInput: false, inputValues: [4, 5, 6, 7] },
+    { type: 'zone', id: 'stick', location: 'left', left: '50%', top: '100%', joystickInput: true, inputValues: [16, 17, 18, 19] },
+    { type: 'button', text: 'Select', id: 'select', location: 'center', left: -5, fontSize: 15, block: true, input_value: 2 },
+    { type: 'button', text: 'Start', id: 'start', location: 'center', left: 60, fontSize: 15, block: true, input_value: 3 },
+    { type: 'button', text: 'L', id: 'l', location: 'left', left: 3, top: -100, bold: true, block: true, input_value: 10 },
+    { type: 'button', text: 'R', id: 'r', location: 'right', right: 3, top: -100, bold: true, block: true, input_value: 11 },
+    ...SPEED,
+  ],
   // PlayStation: shape buttons, L1/L2/R1/R2, Select/Start
   psx: [
     { type: 'button', text: '△', id: 'tri', location: 'right', left: 40, bold: true, input_value: 9 },
