@@ -15,6 +15,24 @@ const SPEED = [
 ];
 
 const LAYOUTS = {
+  // N64: big analog stick alone on the left. Right thumb gets one cluster:
+  // C buttons on top (like the yellow buttons), then B, Z, A below so the thumb
+  // can roll between them (hold Z + press A/B). L top-left, R top-right.
+  // D-pad left off: almost no N64 games need it.
+  n64: [
+    { type: 'zone', id: 'stick', location: 'left', left: '50%', top: '50%', joystickInput: true, inputValues: [16, 17, 18, 19] },
+    { type: 'button', text: 'C▲', id: 'cu', location: 'right', left: 40, top: -100, fontSize: 16, bold: true, joystickInput: true, input_value: 23 },
+    { type: 'button', text: 'C◀', id: 'cl', location: 'right', left: 0, top: -60, fontSize: 16, bold: true, joystickInput: true, input_value: 21 },
+    { type: 'button', text: 'C▶', id: 'cr', location: 'right', left: 81, top: -60, fontSize: 16, bold: true, joystickInput: true, input_value: 20 },
+    { type: 'button', text: 'C▼', id: 'cd', location: 'right', left: 40, top: -20, fontSize: 16, bold: true, joystickInput: true, input_value: 22 },
+    { type: 'button', text: 'B', id: 'b', location: 'right', left: 0, top: 45, bold: true, input_value: 1 },
+    { type: 'button', text: 'Z', id: 'z', location: 'right', left: 81, top: 45, bold: true, input_value: 12 },
+    { type: 'button', text: 'A', id: 'a', location: 'right', left: 40, top: 90, bold: true, input_value: 0 },
+    { type: 'button', text: 'L', id: 'l', location: 'left', left: 3, top: -100, bold: true, block: true, input_value: 10 },
+    { type: 'button', text: 'R', id: 'r', location: 'right', right: 3, top: -160, bold: true, block: true, input_value: 11 },
+    { type: 'button', text: 'Start', id: 'start', location: 'center', left: 30, fontSize: 15, block: true, input_value: 3 },
+    ...SPEED,
+  ],
   // PSP: shape buttons, L/R, D-pad (top) and analog nub (bottom) on the left
   psp: [
     { type: 'button', text: '△', id: 'tri', location: 'right', left: 40, bold: true, input_value: 9 },
