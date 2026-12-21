@@ -63,7 +63,8 @@ $('file').onchange = async e => {
   const files = [...e.target.files]; e.target.value = '';
   for (const f of files) {
     let system = detectSystem(f.name), inner = f.name;
-    if (!system && extOf(f.name) === 'zip') {
+    // Big zips (over 64 MB) aren't opened to look inside: that can run a tablet out of memory.
+    if (!system && extOf(f.name) === 'zip' && f.size < 64 * 1024 * 1024) {
       // Look inside the zip to figure out the console. The zip itself is kept as-is.
       try {
         const z = await JSZip.loadAsync(f);
