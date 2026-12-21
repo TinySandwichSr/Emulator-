@@ -1,6 +1,6 @@
 // Offline support: keeps the app files, and caches each emulator core the first
 // time it is downloaded, so systems you've played work without internet.
-const SHELL = 'shelf-v5';
+const SHELL = 'shelf-v6';
 const CORES = 'ejs-cores-v1';
 const FILES = ['./', 'index.html', 'play.html', 'js/shared.js', 'js/library.js', 'js/layouts.js', 'js/jszip.min.js',
   'manifest.webmanifest', 'credits.html', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/logo.png'];
@@ -26,7 +26,7 @@ self.addEventListener('fetch', e => {
     }));
   } else if (url.origin === location.origin) {
     // Network first for app files so updates show up, cache when offline
-    e.respondWith(fetch(req).then(res => {
+    e.respondWith(fetch(req.url, { cache: 'no-cache' }).then(res => {
       if (res.ok) caches.open(SHELL).then(c => c.put(req, res.clone()));
       return isolate(res);
     }).catch(() => caches.match(req, { ignoreSearch: true }).then(r => r && isolate(r))));
