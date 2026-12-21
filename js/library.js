@@ -31,13 +31,16 @@ async function render() {
     const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = g.name;
     const sy = document.createElement('span'); sy.className = 'sy';
     const tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = (sysByCore[g.system] || {}).short || g.system;
+    if (g.builtin) { const b2 = document.createElement('span'); b2.className = 'tag'; b2.style.background = '#ffd23f'; b2.style.color = '#1b1a3a'; b2.textContent = 'Free'; sy.append(b2); }
     sy.append(tag, g.played ? 'Last played ' + new Date(g.played).toLocaleDateString() : 'Not played yet');
     p.append(nm, sy);
     p.onclick = () => { location.href = 'play.html?id=' + encodeURIComponent(g.id); };
     const x = document.createElement('button'); x.className = 'x'; x.textContent = '✕'; x.setAttribute('aria-label', 'Remove ' + g.name);
     x.onclick = async () => {
       if (x.dataset.sure !== '1') { x.dataset.sure = '1'; x.textContent = 'Remove?'; setTimeout(() => { x.dataset.sure = ''; x.textContent = '✕'; }, 2500); return; }
-      await dbDel('games', g.id); render();
+      await dbDel('games', g.id);
+      if (g.builtin) { try { const r = JSON.parse(localStorage.getItem('builtin-removed') || '[]'); r.push(g.id); localStorage.setItem('builtin-removed', JSON.stringify(r)); } catch (e) {} }
+      render();
     };
     li.append(p, x); grid.append(li);
   }
@@ -109,5 +112,24 @@ $('biosFile').onchange = async e => {
   renderBios();
 };
 
+// ---------- Built-in games (games/preload.json) ----------
+// Each entry: { "name", "system", "file", "author", "license", "source" }
+async function loadBuiltins() {
+  let list = [];
+  try { list = await (await fetch('games/preload.json', { cache: 'no-cache' })).json(); } catch (e) { return; }
+  let removed = [];
+  try { removed = JSON.parse(localStorage.getItem('builtin-removed') || '[]'); } catch (e) {}
+  for (const p of list) {
+    const id = 'builtin:' + p.file;
+    if (removed.includes(id)) continue;
+    try {
+      if (await dbGet('games', id)) continue;
+      const blob = await (await fetch('games/' + p.file)).blob();
+      await dbPut('games', { id, name: p.name, system: p.system, fileName: p.file, blob, builtin: true, added: Date.now() });
+    } catch (e) { console.log('built-in game failed', p.file, e); }
+  }
+}
+
 render();
+loadBuiltins().then(render);
 }

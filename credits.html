@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Credits · Retro Shelf</title>
+<link rel="icon" href="icons/icon-192.png">
+<style>
+body{margin:0;background:#24215a;color:#f4f3ff;font:16px/1.5 system-ui,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:18px}
+h1{font-size:26px;margin:0 0 6px}
+p{color:#c9c6f0}
+a{color:#ffd23f}
+.g{background:#1a1844;border-radius:14px;padding:14px 16px;margin:10px 0}
+.g b{font-size:17px}
+.g div{color:#c9c6f0;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p><a href="./">← Back to Retro Shelf</a></p>
+<h1>Credits</h1>
+<p>The free games included in Retro Shelf were made by independent developers and shared under open licenses. Thank you to each of them. Their names, licenses and source code are listed below.</p>
+<div id="list"><p>Loading…</p></div>
+<h2>Emulation</h2>
+<p><a href="https://emulatorjs.org">EmulatorJS</a> and the RetroArch/libretro cores, GPL-3.0. Retro Shelf is GPL-3.0 as well.</p>
+</div>
+<script>
+{
+  const el = document.getElementById('list');
+  fetch('games/preload.json', { cache: 'no-cache' }).then(r => r.json()).then(list => {
+    el.textContent = '';
+    if (!list.length) { el.innerHTML = '<p>No built-in games yet.</p>'; return; }
+    for (const g of list) {
+      const d = document.createElement('div'); d.className = 'g';
+      const b = document.createElement('b'); b.textContent = g.name + ' (' + g.consoleName + ')';
+      const a = document.createElement('div'); a.textContent = 'By ' + g.author + ' · ' + g.license;
+      const s = document.createElement('div'); const l = document.createElement('a'); l.href = g.source; l.textContent = 'Source and original download'; s.append(l);
+      d.append(b, a, s); el.append(d);
+    }
+  }).catch(() => { el.innerHTML = '<p>Could not load the list.</p>'; });
+}
+</script>
+</body>
+</html>
