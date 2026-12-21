@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Playing</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#000000">
+<style>
+html,body{margin:0;height:100%;background:#000;color:#f4f3ff;font:15px/1.4 system-ui,sans-serif;overflow:hidden}
+#game{position:fixed;inset:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#back{position:fixed;z-index:9999;top:calc(8px + env(safe-area-inset-top));left:calc(8px + env(safe-area-inset-left));background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.4);color:#fff;border-radius:10px;min-height:40px;padding:0 12px;font:600 13px system-ui;text-decoration:none;display:flex;align-items:center}
+#err{position:fixed;inset:0;display:none;place-items:center;text-align:center;padding:24px}
+#err a{color:#ffd23f}
+</style>
+</head>
+<body>
+<a id="back" href="./">← Library</a>
+<div id="game"></div>
+<div id="err"><div><b id="errT">Game not found</b><p id="errS">Go back to the library and pick it again.</p><a href="./">Back to library</a></div></div>
+<script src="js/shared.js"></script>
+<script>
+{
+  const fail = (t, s) => { document.getElementById('errT').textContent = t; document.getElementById('errS').textContent = s; document.getElementById('err').style.display = 'grid'; };
+  (async () => {
+    const id = new URLSearchParams(location.search).get('id');
+    let game = null;
+    try { game = id && await dbGet('games', id); } catch (e) {}
+    if (!game) return fail('Game not found', 'Go back to the library and pick it again.');
+    document.title = game.name;
+    const sys = sysByCore[game.system];
+    let bios = null;
+    try { bios = await dbGet('bios', game.system); } catch (e) {}
+    if (sys && /Required/.test(sys.bios || '') && !bios) return fail(sys.name + ' needs a BIOS file', 'Add it in the library under Settings → BIOS files. ' + sys.bios);
+
+    window.EJS_player = '#game';
+    window.EJS_core = game.system;
+    window.EJS_gameUrl = new File([game.blob], game.fileName);
+    window.EJS_gameName = game.name;              // also the key for its saves
+    window.EJS_pathtodata = EJS_DATA;
+    window.EJS_startOnLoaded = true;
+    window.EJS_color = '#4b45a8';
+    window.EJS_backgroundColor = '#000000';
+    window.EJS_fixedSaveInterval = 30000;          // write in-game saves every 30 s
+    if (bios) window.EJS_biosUrl = new File([bios.blob], bios.fileName);
+    // Keep our place: refresh "last played" for sorting
+    try { game.played = Date.now(); await dbPut('games', game); } catch (e) {}
+
+    const s = document.createElement('script');
+    s.src = EJS_DATA + 'loader.js';
+    s.onerror = () => fail('Could not load the emulator', 'Connect to the internet once to download this system, then it works offline.');
+    document.body.appendChild(s);
+  })();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Retro Shelf</title>
+<meta name="description" content="Play your own retro games in the browser: Game Boy, GBA, NES, SNES, N64, PlayStation, Sega and more. Works on phones and tablets, installs to your home screen.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="theme-color" content="#4b45a8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+:root{color-scheme:dark;--bg:#24215a;--card:#1a1844;--hi:#4b45a8;--ink:#f4f3ff;--dim:#c9c6f0;--acc:#ffd23f}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:14px}
+header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+h1{margin:0;font-size:26px;font-weight:800;flex:1}
+h1 span{color:var(--acc)}
+.btn{background:var(--hi);border:0;border-radius:10px;min-height:44px;padding:0 16px;font-weight:700;font-size:15px}
+.btn.acc{background:var(--acc);color:#1b1a3a}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}
+.chip{flex:none;background:var(--card);border:0;border-radius:20px;min-height:36px;padding:0 14px;font-size:14px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--acc);color:#1b1a3a}
+#grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));list-style:none;margin:0;padding:0}
+.g{background:var(--card);border-radius:14px;display:flex;align-items:stretch;overflow:hidden}
+.g .play{flex:1;background:none;border:0;text-align:left;padding:12px 14px;display:grid;gap:2px}
+.g .nm{font-weight:700;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.g .sy{font-size:12px;color:var(--dim)}
+.g .x{background:none;border:0;color:var(--dim);min-width:48px;font-size:16px}
+.tag{display:inline-block;background:var(--hi);border-radius:6px;padding:1px 7px;font-size:11px;font-weight:700;margin-right:6px}
+#empty{background:var(--card);border-radius:14px;padding:22px;color:var(--dim)}
+#empty b{color:var(--ink);font-size:18px;display:block;margin-bottom:4px}
+.dlg{position:fixed;inset:0;z-index:10;background:rgba(10,9,30,.75);display:none;place-items:center;padding:16px}
+.dlg.open{display:grid}
+.box{background:var(--card);border-radius:16px;padding:18px;width:min(460px,100%);max-height:90vh;overflow:auto}
+.box h2{margin:0 0 6px;font-size:19px}
+.box p{margin:0 0 12px;color:var(--dim);font-size:14px}
+.box select{width:100%;min-height:44px;border-radius:10px;border:0;background:var(--bg);padding:0 10px;font-size:16px}
+.row{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+.bios{display:grid;gap:8px}
+.bios div{background:var(--bg);border-radius:10px;padding:10px 12px;display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center}
+.bios small{grid-column:1/-1;color:var(--dim)}
+.bios button{background:var(--hi);border:0;border-radius:8px;min-height:36px;padding:0 10px;font-size:13px;font-weight:600}
+footer{color:var(--dim);font-size:13px;margin-top:22px}
+footer a{color:var(--dim)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Retro <span>Shelf</span></h1>
+<button class="btn" id="bSet">Settings</button>
+<button class="btn acc" id="bAdd">+ Add games</button>
+</header>
+<div class="chips" id="chips"></div>
+<div id="empty"><b>Your shelf is empty</b>Tap “+ Add games” and pick game files from this device (.gba, .gbc, .nes, .sfc, .z64, .zip and more). They stay on this device.</div>
+<ul id="grid"></ul>
+<footer>Games and saves are stored only on this device. Bring your own game files. Built on <a href="https://emulatorjs.org">EmulatorJS</a> (GPL-3.0).</footer>
+</div>
+
+<div class="dlg" id="dPick"><div class="box">
+<h2>Which console is this?</h2>
+<p id="pickName"></p>
+<select id="pickSel"></select>
+<div class="row"><button class="btn" id="pickSkip">Skip</button><button class="btn acc" id="pickOk">Add</button></div>
+</div></div>
+
+<div class="dlg" id="dSet"><div class="box">
+<h2>BIOS files</h2>
+<p>Some consoles need a BIOS file from the real system. Keep the file name exactly as listed.</p>
+<div class="bios" id="bios"></div>
+<div class="row"><button class="btn acc" id="setDone">Done</button></div>
+</div></div>
+
+<input type="file" id="file" multiple hidden>
+<input type="file" id="biosFile" hidden>
+<script src="js/jszip.min.js"></script>
+<script src="js/shared.js"></script>
+<script src="js/library.js"></script>
+</body>
+</html>
