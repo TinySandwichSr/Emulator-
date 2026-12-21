@@ -1,6 +1,6 @@
 {
-  "name": "Retro Shelf",
-  "short_name": "Retro Shelf",
+  "name": "TinySandwich Arcade",
+  "short_name": "TinySandwich",
   "description": "Play your own retro games: Game Boy, GBA, NES, SNES, N64, PlayStation, Sega and more.",
   "start_url": "./",
   "scope": "./",

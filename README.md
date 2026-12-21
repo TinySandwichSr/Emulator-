@@ -1,4 +1,4 @@
-# Retro Shelf
+# TinySandwich Arcade
 
 Play your own retro games in a web browser, on a phone, tablet or PC. Add game files once and they stay on the device, together with your saves. It can install to the home screen and works offline for any console you've already played.
 
