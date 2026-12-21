@@ -73,7 +73,7 @@ $('file').onchange = async e => {
         if (!system && names.length) inner = names[0];
       } catch (err) {}
     }
-    if (!system) system = await askSystem(inner);
+    if (!system) system = await askSystem(f.name);
     if (!system) continue;
     const name = f.name.replace(/\.[a-z0-9]+$/i, '').replace(/[_]+/g, ' ').trim();
     const game = { id: system + ':' + f.name + ':' + f.size, name, system, fileName: f.name, blob: f.slice(0, f.size, f.type), added: Date.now() };

@@ -15,6 +15,7 @@ Play your own retro games in a web browser, on a phone, tablet or PC. Add game f
 | PlayStation | .cue/.bin, .chd, .pbp, .iso |
 | Sega Genesis / Master System / Game Gear / 32X | .md .gen .sms .gg .32x |
 | Sega CD, Sega Saturn | .cue/.bin, .chd, .iso (BIOS required) |
+| Arcade (MAME 2003-Plus, FBNeo) | .zip ROM sets (pick the engine when adding) |
 | PSP | .cso, .iso, .pbp (Chrome on Android or PC; heavy games may run slow) |
 
 `.zip` files work too. For disc games with several files (.cue plus .bin), zip them together and add the zip. If the app can't tell which console a file is for, it asks.
@@ -31,6 +32,10 @@ PlayStation 2 and Dreamcast aren't supported: no emulator runs them well in a br
 4. To install: in Chrome on Android, use the menu and pick **Install app** (or **Add to Home screen**). In Safari on iPhone or iPad, use **Share → Add to Home Screen**.
 
 A console needs internet the first time you play it, to download its emulator. After that it works offline.
+
+### Arcade games
+
+Arcade games are zip files whose names must stay exactly as they are (for example `pacman.zip`), and they must match the engine's ROM set version: MAME 2003-Plus uses MAME 0.78 sets, FBNeo uses its own sets. If a game shows a black screen or an error, try the other engine. Neo Geo games also need `neogeo.zip`, added under **Settings** for FBNeo.
 
 ### BIOS files
 

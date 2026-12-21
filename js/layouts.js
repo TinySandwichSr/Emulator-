@@ -14,7 +14,24 @@ const SPEED = [
   { type: 'button', text: 'Slow', id: 'speed_slow', location: 'center', left: 95, top: 50, fontSize: 15, block: true, input_value: 29 },
 ];
 
+// Arcade (MAME and FBNeo): joystick on the left, 6 buttons in two rows of 3
+// like a fight stick (top: 3 / 4 / 5, bottom: 1 / 2 / 6), Coin and Start.
+const ARCADE = [
+  { type: 'zone', id: 'stick', location: 'left', left: '50%', top: '50%', joystickInput: false, inputValues: [4, 5, 6, 7] },
+  { type: 'button', text: '3', id: 'b3', location: 'right', left: 0, top: 0, bold: true, input_value: 1 },
+  { type: 'button', text: '4', id: 'b4', location: 'right', left: 45, top: -10, bold: true, input_value: 9 },
+  { type: 'button', text: '5', id: 'b5', location: 'right', left: 90, top: -10, bold: true, input_value: 10 },
+  { type: 'button', text: '1', id: 'b1', location: 'right', left: 0, top: 55, bold: true, input_value: 0 },
+  { type: 'button', text: '2', id: 'b2', location: 'right', left: 45, top: 45, bold: true, input_value: 8 },
+  { type: 'button', text: '6', id: 'b6', location: 'right', left: 90, top: 45, bold: true, input_value: 11 },
+  { type: 'button', text: 'Coin', id: 'coin', location: 'center', left: -5, fontSize: 15, block: true, input_value: 2 },
+  { type: 'button', text: 'Start', id: 'start', location: 'center', left: 60, fontSize: 15, block: true, input_value: 3 },
+  ...SPEED,
+];
+
 const LAYOUTS = {
+  mame: ARCADE,
+  arcade: ARCADE,
   // N64: big analog stick alone on the left. Right thumb gets one cluster:
   // C buttons on top (like the yellow buttons), then B, Z, A below so the thumb
   // can roll between them (hold Z + press A/B). L top-left, R top-right.

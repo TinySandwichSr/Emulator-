@@ -16,6 +16,8 @@ const SYSTEMS = [
   { core: 'nds', name: 'Nintendo DS', short: 'DS', ext: ['nds'], bios: 'Optional: bios7.bin, bios9.bin, firmware.bin (zip them together).' },
   { core: 'psx', name: 'PlayStation', short: 'PS1', ext: ['m3u'], bios: 'Optional but recommended: scph5501.bin (or scph1001.bin).' },
   { core: 'psp', name: 'PSP', short: 'PSP', ext: ['cso'], threads: true },
+  { core: 'mame', name: 'Arcade: MAME 2003-Plus', short: 'MAME', ext: [], note: 'Needs MAME 0.78 (2003-Plus) ROM sets. Keep the zip name as-is, e.g. pacman.zip.' },
+  { core: 'arcade', name: 'Arcade: FBNeo (Capcom, Neo Geo)', short: 'Arcade', ext: [], bios: 'Optional: neogeo.zip (needed for Neo Geo games only).', note: 'Needs FBNeo ROM sets. Keep the zip name as-is. Neo Geo games also need neogeo.zip as the BIOS.' },
   { core: 'segaMD', name: 'Sega Genesis', short: 'Genesis', ext: ['md', 'gen', 'smd', 'sgd'] },
   { core: 'segaMS', name: 'Sega Master System', short: 'SMS', ext: ['sms'] },
   { core: 'segaGG', name: 'Sega Game Gear', short: 'GG', ext: ['gg'] },
