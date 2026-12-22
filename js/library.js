@@ -104,7 +104,7 @@ async function renderBios() {
     box.append(d);
   }
 }
-$('bSet').onclick = () => { renderBios(); $('dSet').classList.add('open'); };
+$('bSet').onclick = () => { renderBios(); showOffline(); $('dSet').classList.add('open'); };
 $('setDone').onclick = () => $('dSet').classList.remove('open');
 $('biosFile').onchange = async e => {
   const f = e.target.files[0]; e.target.value = '';
@@ -130,6 +130,35 @@ async function loadBuiltins() {
     } catch (e) { console.log('built-in game failed', p.file, e); }
   }
 }
+
+// ---------- Offline: download every console ----------
+async function offlineStatus() {
+  try {
+    const list = await (await fetch('ejs/cores/files.json')).json();
+    const want = list; // both versions of each console (the emulator picks one per console)
+    const c = await caches.open('emu-files-v1');
+    let have = 0;
+    for (const f of want) if (await c.match(location.pathname.replace(/[^/]*$/, '') + 'ejs/cores/' + f.file)) have++;
+    return { want, have };
+  } catch (e) { return null; }
+}
+async function showOffline() {
+  const st = await offlineStatus();
+  if (!st) { $('offTxt').textContent = 'Offline download needs the app installed from the website.'; return; }
+  $('offBar').style.width = (st.have / st.want.length * 100) + '%';
+  $('offTxt').textContent = st.have === st.want.length ? 'All consoles are saved on this device. The app works with no internet.' : st.have + ' of ' + st.want.length + ' files saved. Download the rest once (about 50 MB) to play anything offline.';
+}
+$('offGo').onclick = async () => {
+  const st = await offlineStatus(); if (!st) return;
+  $('offGo').disabled = true;
+  const total = st.want.reduce((a, f) => a + f.size, 0); let done = 0;
+  for (const f of st.want) {
+    $('offTxt').textContent = 'Downloading ' + f.file.split('-')[0] + '… ' + Math.round(done / 1048576) + ' of ' + Math.round(total / 1048576) + ' MB';
+    try { const r = await fetch('ejs/cores/' + f.file); await r.arrayBuffer(); } catch (e) { $('offTxt').textContent = 'Download stopped. Check the internet and tap again.'; $('offGo').disabled = false; return; }
+    done += f.size; $('offBar').style.width = (done / total * 100) + '%';
+  }
+  $('offGo').disabled = false; showOffline();
+};
 
 render();
 loadBuiltins().then(render);

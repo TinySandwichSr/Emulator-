@@ -73,7 +73,10 @@ footer a{color:var(--dim)}
 <h2>BIOS files</h2>
 <p>Some consoles need a BIOS file from the real system. Keep the file name exactly as listed.</p>
 <div class="bios" id="bios"></div>
-<div class="row"><button class="btn acc" id="setDone">Done</button></div>
+<h2 style="margin-top:18px">Offline</h2>
+<p id="offTxt">Download every console once so the app works with no internet at all.</p>
+<div style="background:var(--bg);border-radius:8px;height:10px;overflow:hidden"><div id="offBar" style="height:100%;width:0;background:var(--acc)"></div></div>
+<div class="row"><button class="btn" id="offGo">Download everything</button><button class="btn acc" id="setDone">Done</button></div>
 </div></div>
 
 <input type="file" id="file" multiple hidden>

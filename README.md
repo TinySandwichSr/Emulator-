@@ -31,7 +31,7 @@ PlayStation 2 and Dreamcast aren't supported: no emulator runs them well in a br
 3. The emulator's menu bar has save states, full screen, controls and settings. In-game saves are written automatically.
 4. To install: in Chrome on Android, use the menu and pick **Install app** (or **Add to Home screen**). In Safari on iPhone or iPad, use **Share → Add to Home Screen**.
 
-A console needs internet the first time you play it, to download its emulator. After that it works offline.
+Everything the app needs is included in this repo; nothing loads from other servers. To use it with no internet at all, open **Settings → Download everything for offline** once (about 50 MB). Otherwise each console is saved the first time you play it.
 
 ### Arcade games
 
@@ -53,4 +53,4 @@ No games are included, and none should be added to this repo. Use game files you
 
 ## Credits and license
 
-Emulation is done by [EmulatorJS](https://emulatorjs.org) and the RetroArch/libretro cores. It's loaded from the EmulatorJS CDN. This project is licensed under GPL-3.0, the same license as EmulatorJS (see `LICENSE`).
+Emulation is done by [EmulatorJS](https://emulatorjs.org) and the RetroArch/libretro cores. Version 4.2.3 is bundled in the `ejs/` folder. This project is licensed under GPL-3.0, the same license as EmulatorJS (see `LICENSE`).

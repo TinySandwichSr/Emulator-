@@ -1,9 +1,9 @@
 // Shared storage + system list for the library page and the player page.
 // Everything is stored on the device (IndexedDB). Nothing is uploaded anywhere.
 
-// EmulatorJS files (cores) come from its CDN. The service worker caches them
-// after first use so systems you've played keep working offline.
-const EJS_DATA = 'https://cdn.emulatorjs.org/stable/data/';
+// EmulatorJS 4.2.3 and every console core are bundled in the ejs/ folder, so the
+// app needs no outside servers. The service worker keeps them on the device.
+const EJS_DATA = 'ejs/';
 
 // core = EmulatorJS system name. ext = file types that mean this system for sure.
 // bios = optional/required BIOS note shown in Settings.
@@ -64,6 +64,6 @@ const dbAll = s => tx(s, 'readonly', o => o.getAll());
 try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
 
 // Offline support
-if ('serviceWorker' in navigator && location.protocol === 'https:') {
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   navigator.serviceWorker.register('sw.js').catch(() => {});
 }

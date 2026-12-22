@@ -32,22 +32,20 @@ const ARCADE = [
 const LAYOUTS = {
   mame: ARCADE,
   arcade: ARCADE,
-  // N64: big analog stick alone on the left. Right thumb gets one cluster:
-  // C buttons on top (like the yellow buttons), then B, Z, A below so the thumb
-  // can roll between them (hold Z + press A/B). L top-left, R top-right.
-  // D-pad left off: almost no N64 games need it.
+  // N64: EmulatorJS's own positions (known to work), clearer C-button labels.
   n64: [
-    { type: 'zone', id: 'stick', location: 'left', left: '50%', top: '50%', joystickInput: true, inputValues: [16, 17, 18, 19] },
-    { type: 'button', text: 'C▲', id: 'cu', location: 'right', left: 40, top: -100, fontSize: 16, bold: true, joystickInput: true, input_value: 23 },
-    { type: 'button', text: 'C◀', id: 'cl', location: 'right', left: 0, top: -60, fontSize: 16, bold: true, joystickInput: true, input_value: 21 },
-    { type: 'button', text: 'C▶', id: 'cr', location: 'right', left: 81, top: -60, fontSize: 16, bold: true, joystickInput: true, input_value: 20 },
-    { type: 'button', text: 'C▼', id: 'cd', location: 'right', left: 40, top: -20, fontSize: 16, bold: true, joystickInput: true, input_value: 22 },
-    { type: 'button', text: 'B', id: 'b', location: 'right', left: 0, top: 45, bold: true, input_value: 1 },
-    { type: 'button', text: 'Z', id: 'z', location: 'right', left: 81, top: 45, bold: true, input_value: 12 },
-    { type: 'button', text: 'A', id: 'a', location: 'right', left: 40, top: 90, bold: true, input_value: 0 },
-    { type: 'button', text: 'L', id: 'l', location: 'left', left: 3, top: -100, bold: true, block: true, input_value: 10 },
-    { type: 'button', text: 'R', id: 'r', location: 'right', right: 3, top: -160, bold: true, block: true, input_value: 11 },
-    { type: 'button', text: 'Start', id: 'start', location: 'center', left: 30, fontSize: 15, block: true, input_value: 3 },
+    { type: 'button', text: 'B', id: 'b', location: 'right', left: -10, top: 95, input_value: 1, bold: true },
+    { type: 'button', text: 'A', id: 'a', location: 'right', left: 40, top: 150, input_value: 0, bold: true },
+    { type: 'zone', id: 'stick', location: 'left', left: '50%', top: '100%', joystickInput: true, inputValues: [16, 17, 18, 19] },
+    { type: 'zone', id: 'dpad', location: 'left', left: '50%', top: '0%', joystickInput: false, inputValues: [4, 5, 6, 7] },
+    { type: 'button', text: 'Start', id: 'start', location: 'center', left: 30, top: -10, fontSize: 15, block: true, input_value: 3 },
+    { type: 'button', text: 'L', id: 'l', block: true, location: 'top', left: 10, top: -40, bold: true, input_value: 10 },
+    { type: 'button', text: 'R', id: 'r', block: true, location: 'top', right: 10, top: -40, bold: true, input_value: 11 },
+    { type: 'button', text: 'Z', id: 'z', block: true, location: 'top', left: 10, bold: true, input_value: 12 },
+    { fontSize: 18, type: 'button', text: 'C▲', id: 'cu', joystickInput: true, location: 'right', left: 25, top: -65, input_value: 23 },
+    { fontSize: 18, type: 'button', text: 'C▼', id: 'cd', joystickInput: true, location: 'right', left: 25, top: 15, input_value: 22 },
+    { fontSize: 18, type: 'button', text: 'C◀', id: 'cl', joystickInput: true, location: 'right', left: -15, top: -25, input_value: 21 },
+    { fontSize: 18, type: 'button', text: 'C▶', id: 'cr', joystickInput: true, location: 'right', left: 65, top: -25, input_value: 20 },
     ...SPEED,
   ],
   // PSP: shape buttons, L/R, D-pad (top) and analog nub (bottom) on the left
