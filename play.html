@@ -20,6 +20,7 @@ html,body{margin:0;height:100%;background:#000;color:#f4f3ff;font:15px/1.4 syste
 <div id="err"><div><b id="errT">Game not found</b><p id="errS">Go back to the library and pick it again.</p><a href="./">Back to library</a></div></div>
 <script src="js/shared.js"></script>
 <script src="js/layouts.js"></script>
+<script src="js/touchfix.js"></script>
 <script>
 {
   const fail = (t, s) => { document.getElementById('errT').textContent = t; document.getElementById('errS').textContent = s; document.getElementById('err').style.display = 'grid'; };
